@@ -2,7 +2,7 @@
 loki:
   limits_config:
     max_query_length: 0
-  auth_enabled: false
+  auth_enabled: true
   basic_auth:
     enabled: true
     existingSecret: loki-basic-auth
