@@ -44,18 +44,13 @@ metadata:
 spec:
   endpoints:
   - path: /metrics
-    port: http-metrics
-    scheme: http
+    port: https
+    scheme: https
+    bearerTokenSecret:
+      name: "metrics-reader"
+      key: token
+    tlsConfig:
+      insecureSkipVerify: true
   selector:
-    matchExpressions:
-    - key: app.kubernetes.io/component
-      operator: In
-      values:
-      - querier
-      - ingester
-      - distributor
-      - compactor
-    - key: app.kubernetes.io/name
-      operator: In
-      values:
-      - loki
+    matchLabels:
+      app.kubernetes.io/name: "loki"
