@@ -23,7 +23,7 @@ spec:
               strategy:
                 type: Recreate
               ingress:
-                hostname: rekor-server.enterprise-contract-service.svc
+                hostname: rekor.apps.cluster-wmbh4.wmbh4.sandbox1335.opentlc.com
                 annotations:
                   route.openshift.io/termination: "edge"
             mysql:
